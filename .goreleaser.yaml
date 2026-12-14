@@ -18,7 +18,7 @@ builds:
       - goos: windows
         goarch: arm64
     ldflags:
-      - -s -w -X main.version={{.Version}} -X main.commit={{.ShortCommit}}
+      - -s -w -checklinkname=0 -X main.version={{.Version}} -X main.commit={{.ShortCommit}}
 
 archives:
   - id: default
