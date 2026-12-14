@@ -175,7 +175,10 @@ type WebhookUpstream struct {
 }
 
 func (w *WebhookUpstream) HealthCheck(ctx context.Context) error {
-	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, w.healthURL, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, w.healthURL, nil)
+	if err != nil {
+		return err
+	}
 	if w.authToken != "" {
 		req.Header.Set("Authorization", "Bearer "+w.authToken)
 	}
@@ -191,7 +194,10 @@ func (w *WebhookUpstream) HealthCheck(ctx context.Context) error {
 }
 
 func (w *WebhookUpstream) PullSnapshot(ctx context.Context) (string, []flybywire.Record[map[string]any], error) {
-	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, w.snapshotURL, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, w.snapshotURL, nil)
+	if err != nil {
+		return "", nil, err
+	}
 	if w.authToken != "" {
 		req.Header.Set("Authorization", "Bearer "+w.authToken)
 	}
@@ -213,7 +219,10 @@ func (w *WebhookUpstream) PullSnapshot(ctx context.Context) (string, []flybywire
 
 func (w *WebhookUpstream) ReplayMutation(ctx context.Context, mut flybywire.Mutation[map[string]any]) error {
 	body, _ := json.Marshal(mut)
-	req, _ := http.NewRequestWithContext(ctx, http.MethodPost, w.replayURL, bytes.NewReader(body))
+	req, err := http.NewRequestWithContext(ctx, http.MethodPost, w.replayURL, bytes.NewReader(body))
+	if err != nil {
+		return err
+	}
 	req.Header.Set("Content-Type", "application/json")
 	if w.authToken != "" {
 		req.Header.Set("Authorization", "Bearer "+w.authToken)

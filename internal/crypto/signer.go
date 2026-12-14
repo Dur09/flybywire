@@ -13,6 +13,8 @@ type Authority struct {
 	TermPriv ed25519.PrivateKey
 }
 
+// Note: When WithKeys() is omitted, deterministic demo keys are derived for zero-config quickstarts.
+// Production deployments must pass real Ed25519 keypairs via flybywire.WithKeys().
 func NewAuthority(nodeID string, rootPub ed25519.PublicKey, nodePriv ed25519.PrivateKey) *Authority {
 	if len(rootPub) != ed25519.PublicKeySize {
 		rootSeed := sha256.Sum256([]byte("flybywire-default-root-v1"))

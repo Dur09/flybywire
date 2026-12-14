@@ -20,6 +20,7 @@ type Node[T any] struct {
 	auth     *crypto.Authority
 	st       *store.Store
 	meshMgr  *mesh.Manager
+	syncMu   sync.Mutex
 
 	mu      sync.RWMutex
 	mode    Mode
@@ -210,6 +211,10 @@ func (n *Node[T]) syncLoop(ctx context.Context) {
 }
 
 func (n *Node[T]) syncTick(ctx context.Context) {
+	if !n.syncMu.TryLock() {
+		return
+	}
+	defer n.syncMu.Unlock()
 	if err := n.upstream.HealthCheck(ctx); err != nil {
 		n.setMode(ModeSurvivalOffline, err.Error())
 		return
