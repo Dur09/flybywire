@@ -12,7 +12,7 @@ Inspired by aircraft fly-by-wire control loops and sparked by the December 2026 
 
 ## Option 1: Embeddable Go SDK
 ```bash
-go get [github.com/Dur09/flybywire@v0.1.0](https://github.com/Dur09/flybywire@v0.1.0)
+go get [github.com/Dur09/flybywire@v0.1.2](https://github.com/Dur09/flybywire@v0.1.2)
 
 ## Prior Art & Why `flybywire` Exists
 Offline-first edge sync isn't a new concept—major airlines and retailers solve it with heavy commercial stacks:
